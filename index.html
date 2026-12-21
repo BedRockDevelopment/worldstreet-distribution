@@ -7064,7 +7064,7 @@ THREE.RoundedBoxGeometry=RoundedBoxGeometry;
     // Atualiza o indicador de dinheiro, atividade e saúde
     function updateMoneyStatus() {
       document.getElementById("moneyStatusIndicator").innerHTML =
-        `💵 C$ ${balance.toFixed(2)}<br><small>${currentActivity}</small>`;
+        `💵 ◈ ${balance.toFixed(2)}<br><small>${currentActivity}</small>`;
       document.getElementById("healthIndicator").textContent = `❤️ ${health}%`;
     }
     
@@ -8201,13 +8201,13 @@ THREE.RoundedBoxGeometry=RoundedBoxGeometry;
       let panelHTML = `
         <div class="barPanel">
           <h2>Bem-vindo ao Bar</h2>
-          <p>Saldo: $${balance.toFixed(2)}</p>
+          <p>Saldo: ◈ ${balance.toFixed(2)}</p>
           <label for="drinkSelect">Escolha sua bebida ou ação:</label>
           <select id="drinkSelect">
-            <option value="heineken">Cerveja Heineken - $8</option>
-            <option value="biondi">Vinho Biondi Santi - $25</option>
-            <option value="brunello">Brunello di Monte Autino - $40</option>
-            <option value="jack">Whisky Jack Daniels - $30</option>
+            <option value="heineken">Cerveja Heineken - ◈ 8</option>
+            <option value="biondi">Vinho Biondi Santi - ◈ 25</option>
+            <option value="brunello">Brunello di Monte Autino - ◈ 40</option>
+            <option value="jack">Whisky Jack Daniels - ◈ 30</option>
             <option value="conversar">Conversar com os amigos - Grátis</option>
           </select>
           <button id="drinkSubmit">Confirmar</button>
@@ -8328,7 +8328,7 @@ THREE.RoundedBoxGeometry=RoundedBoxGeometry;
       let panelHTML = `
         <div class="tradePanel">
           <h2>Negociação na Bolsa</h2>
-          <p>Saldo: $${balance.toFixed(2)}</p>
+          <p>Saldo: ◈ ${balance.toFixed(2)}</p>
           <p>Carteira:</p>
           <pre>${Object.keys(portfolio).length ? 
             Object.entries(portfolio).map(([k, v]) => k + ": " + v.quantity + " unid. @ $" + v.avgPrice.toFixed(2)).join("\n") 
@@ -8336,7 +8336,7 @@ THREE.RoundedBoxGeometry=RoundedBoxGeometry;
           <label for="assetSelect">Ativo:</label>
           <select id="assetSelect">`;
       assets.forEach((asset, index) => {
-        panelHTML += `<option value="${index}">${asset.name} - $${asset.data[asset.data.length-1].toFixed(2)}</option>`;
+        panelHTML += `<option value="${index}">${asset.name} - ◈ ${asset.data[asset.data.length-1].toFixed(2)}</option>`;
       });
       panelHTML += `</select>
           <label for="actionSelect">Ação:</label>
@@ -8374,9 +8374,9 @@ THREE.RoundedBoxGeometry=RoundedBoxGeometry;
             let diff = newPrice - currentPrice;
             let resultado = diff >= 0 ? "lucro" : "prejuízo";
             alert(`Compra realizada: ${quantity} unid. de ${asset.name}
-Preço de compra: $${currentPrice.toFixed(2)}
-Preço atual: $${newPrice.toFixed(2)}
-Resultado: ${resultado} de $${Math.abs(diff*quantity).toFixed(2)}`);
+Preço de compra: ◈ ${currentPrice.toFixed(2)}
+Preço atual: ◈ ${newPrice.toFixed(2)}
+Resultado: ${resultado} de ◈ ${Math.abs(diff*quantity).toFixed(2)}`);
           }
         } else if (action === "sell") {
           if (!portfolio[asset.name] || portfolio[asset.name].quantity < quantity) { alert("Quantidade insuficiente em carteira."); }
@@ -8387,8 +8387,8 @@ Resultado: ${resultado} de $${Math.abs(diff*quantity).toFixed(2)}`);
             balance += newPrice * quantity;
             portfolio[asset.name].quantity -= quantity;
             alert(`Venda realizada: ${quantity} unid. de ${asset.name}
-Preço de venda: $${newPrice.toFixed(2)}
-Resultado: ${ganho >= 0 ? "lucro" : "prejuízo"} de $${Math.abs(ganho).toFixed(2)}`);
+Preço de venda: ◈ ${newPrice.toFixed(2)}
+Resultado: ${ganho >= 0 ? "lucro" : "prejuízo"} de ◈ ${Math.abs(ganho).toFixed(2)}`);
           }
         }
         animationOverlay.style.display = "none";
@@ -8430,13 +8430,13 @@ Resultado: ${ganho >= 0 ? "lucro" : "prejuízo"} de $${Math.abs(ganho).toFixed(2
       let panelHTML = `
         <div class="barPanel">
           <h2>Bem-vindo ao Bordel</h2>
-          <p>Saldo: $${balance.toFixed(2)}</p>
+          <p>Saldo: ◈ ${balance.toFixed(2)}</p>
           <label for="bordelSelect">Escolha uma ação:</label>
           <select id="bordelSelect">
             <option value="conquistar">Tentar conquistar (Grátis)</option>
             <option value="conversar">Conversar (Grátis)</option>
-            <option value="contratar">Contratar acompanhante - $50</option>
-            <option value="assistir">Assistir performance - $30</option>
+            <option value="contratar">Contratar acompanhante - ◈ 50</option>
+            <option value="assistir">Assistir performance - ◈ 30</option>
           </select>
           <button id="bordelSubmit">Confirmar</button>
           <button id="bordelCancel" style="background:#f00;">Cancelar</button>
@@ -8532,7 +8532,7 @@ Resultado: ${ganho >= 0 ? "lucro" : "prejuízo"} de $${Math.abs(ganho).toFixed(2
       let panelHTML = `
         <div class="barPanel">
           <h2>Assalto ao Banco</h2>
-          <p>Saldo: $${balance.toFixed(2)}</p>
+          <p>Saldo: ◈ ${balance.toFixed(2)}</p>
           <p>Você pode tentar assaltar o banco. O risco é alto!</p>
           <button id="assaltarBanco">Assaltar</button>
           <button id="cancelarBanco" style="background:#f00;">Cancelar</button>
@@ -8545,13 +8545,13 @@ Resultado: ${ganho >= 0 ? "lucro" : "prejuízo"} de $${Math.abs(ganho).toFixed(2
         if(chance > 0.7) {
           let gain = Math.floor(Math.random()*5000)+2000;
           balance += gain;
-          alert(`Assalto bem-sucedido! Você ganhou $${gain}.`);
+          alert(`Assalto bem-sucedido! Você ganhou ◈ ${gain}.`);
         } else {
           let loss = Math.floor(Math.random()*3000)+1000;
           balance = Math.max(0, balance - loss);
           health -= 20;
           if (health < 0) health = 0;
-          alert(`Assalto fracassado! Você perdeu $${loss} e sua saúde diminuiu para ${health}%.`);
+          alert(`Assalto fracassado! Você perdeu ◈ ${loss} e sua saúde diminuiu para ${health}%.`);
         }
         animationOverlay.style.display = "none";
       });
@@ -8564,9 +8564,9 @@ Resultado: ${ganho >= 0 ? "lucro" : "prejuízo"} de $${Math.abs(ganho).toFixed(2
       let panelHTML = `
         <div class="barPanel">
           <h2>Cidadela</h2>
-          <p>Saldo: $${balance.toFixed(2)}</p>
+          <p>Saldo: ◈ ${balance.toFixed(2)}</p>
           <p>Invista em infraestrutura para expandir sua cidade!</p>
-          <button id="investir">Investir $1000</button>
+          <button id="investir">Investir ◈ 1000</button>
           <button id="cancelarCidadela" style="background:#f00;">Cancelar</button>
         </div>
       `;
@@ -8580,7 +8580,7 @@ Resultado: ${ganho >= 0 ? "lucro" : "prejuízo"} de $${Math.abs(ganho).toFixed(2
             setTimeout(() => {
                let profit = 1500;
                balance += profit;
-               alert(`Investimento realizado com sucesso! Você recebeu $${profit} de retorno.`);
+               alert(`Investimento realizado com sucesso! Você recebeu ◈ ${profit} de retorno.`);
             }, 2000);
          }
          animationOverlay.style.display = "none";
@@ -8683,7 +8683,7 @@ window.WorldStreetAssets={"models":{"male":"Z2xURgIAAACguSwAxMcAAEpTT057ImFzc2V0
     };
     Object.assign(WS,{region:'Tropicalia Brazilliensis',cameraView:'first',walkView:'first',driveView:'third',cameraReady:false,carLook:0,vehicleHeading:0,carSpeed:0,carSteer:0,carDistance:0,lastImpact:-10,parkedCar:{x:5,z:15,heading:0},doorUntil:0,avatar:null,menuOpen:false});
     const $ = id => document.getElementById(id);
-    const money = value => 'C$ ' + Number(value).toLocaleString('pt-BR',{minimumFractionDigits:2,maximumFractionDigits:2});
+    const money = value => '◈ ' + Number(value).toLocaleString('pt-BR',{minimumFractionDigits:2,maximumFractionDigits:2});
     function randomWS(){WS.seed=(Math.imul(WS.seed,1664525)+1013904223)>>>0;return WS.seed/4294967296;}
     function clampWS(v,a,b){return Math.max(a,Math.min(b,v));}
     function safeNumber(v,min=0,max=1e12){return typeof v==='number'&&Number.isFinite(v)&&v>=min&&v<=max;}
@@ -8740,10 +8740,12 @@ window.WorldStreetAssets={"models":{"male":"Z2xURgIAAACguSwAxMcAAEpTT057ImFzc2V0
     function sphereWS(parent,r,x,y,z,mat){const m=new THREE.Mesh(WG.sphere,typeof mat==='number'?materialWS(mat):mat);m.scale.setScalar(r);m.position.set(x,y,z);m.castShadow=true;parent.add(m);return m;}
     function obstacleWS(x,z,w,d,bottom=0,top=10){WS.obstacles.push({minX:x-w/2,maxX:x+w/2,minZ:z-d/2,maxZ:z+d/2,bottom,top});}
     function targetWS(label,x,z,action,range=2.8,y=1.1){const target={label,x,y,z,action,range};WS.targets.push(target);return target;}
-    function signWS(text,x,y,z,w=4,h=.65,color='#e8d7ad',ry=0,parent=fpsScene){const mat=textSign(text,color);WS.owned.add(mat);WS.owned.add(mat.map);const sign=new THREE.Mesh(WG.plane,mat);sign.scale.set(w,h,1);sign.position.set(x,y,z);sign.rotation.y=ry;sign.castShadow=false;parent.add(sign);return sign;}
+    function brandSignWS(text,color,w,h){const c=document.createElement('canvas'),ratio=Math.max(1.4,Math.min(18,w/h));c.width=2048;c.height=Math.max(112,Math.round(c.width/ratio));const x=c.getContext('2d'),W=c.width,H=c.height,unit=H/180;const title=text.toUpperCase().replace(/S K Y D A N C E/g,'SKYDANCE');const brands=[[/SKYDANCE/,'#5b287b','#e3c2ff','SD'],[/AURORA|BLUESKY/,'#173349','#8ad8f8','AM'],[/CEDRO|COOPERATIVA/,'#17443b','#b8e5b6','VC'],[/BANCO|BOLSA|TESOURO/,'#192f43','#b7d9eb','B'],[/ÂNCORA|PUB/,'#3a261c','#f1c58e','AP'],[/PETRO/,'#143c43','#b2e3d6','PM'],[/HOSPITAL/,'#254c46','#c1eee3','+']];const match=brands.find(b=>b[0].test(title)),bg=match?match[1]:'#20353b',fg=match?match[2]:color,monogram=match?match[3]:title.slice(0,1);x.fillStyle='#10191d';x.fillRect(0,0,W,H);x.fillStyle=bg;x.fillRect(4*unit,4*unit,W-8*unit,H-8*unit);x.fillStyle=fg;x.fillRect(0,0,W,5*unit);x.fillRect(0,H-5*unit,W,5*unit);const badge=H*.65;x.fillStyle='#ffffff18';x.fillRect(H*.18,H*.175,badge,badge);x.textAlign='center';x.textBaseline='middle';x.fillStyle=fg;x.font=`800 ${H*.29}px Arial, sans-serif`;x.fillText(monogram,H*.18+badge/2,H*.51);const left=H*1.07,right=W-H*.17,avail=right-left;let size=H*.45;x.font=`700 ${size}px Arial, sans-serif`;if(x.measureText(title).width>avail){size*=avail/x.measureText(title).width;x.font=`700 ${size}px Arial, sans-serif`;}x.textAlign='left';x.fillText(title,left,H*.52);const tex=new THREE.CanvasTexture(c);tex.encoding=THREE.sRGBEncoding;tex.anisotropy=Math.min(8,fpsRenderer?.capabilities?.getMaxAnisotropy?.()||1);return new THREE.MeshBasicMaterial({map:tex,toneMapped:false});}
+
+    function signWS(text,x,y,z,w=4,h=.65,color='#e8d7ad',ry=0,parent=fpsScene){const mat=brandSignWS(text,color,w,h);WS.owned.add(mat);WS.owned.add(mat.map);const sign=new THREE.Mesh(WG.plane,mat);sign.scale.set(w,h,1);sign.position.set(x,y,z);sign.rotation.y=ry;sign.castShadow=false;parent.add(sign);return sign;}
     function plantWS(x,z,scale=1){const g=new THREE.Group();g.position.set(x,0,z);g.scale.setScalar(scale);cylWS(g,.32,.52,0,.26,0,0x6f746d);for(let i=0;i<7;i++){const leaf=sphereWS(g,.27,Math.sin(i*2.4)*.22,.8+i*.1,Math.cos(i*2.4)*.22,0x386b4b);leaf.scale.set(.18,.6,.11);leaf.rotation.z=Math.sin(i)*.8;}fpsScene.add(g);return g;}
     function chairWS(x,z,ry=0,color=0x26333a){const g=new THREE.Group();g.position.set(x,0,z);g.rotation.y=ry;boxWS(g,.62,.11,.62,0,.52,0,color);boxWS(g,.62,.65,.1,0,.85,-.27,color);for(const sx of [-.24,.24])for(const sz of [-.24,.24])boxWS(g,.04,.5,.04,sx,.25,sz,0x2c3235);fpsScene.add(g);return g;}
-    function sofaWS(x,z,ry=0,color=0x364655,w=3){const g=new THREE.Group();g.position.set(x,0,z);g.rotation.y=ry;boxWS(g,w,.4,.85,0,.43,0,color);boxWS(g,w,.8,.22,0,.78,.48,color);for(const a of [-1,1])boxWS(g,.23,.6,1.05,a*(w/2-.1),.6,0,color);for(let i=0;i<3;i++)boxWS(g,w/3-.08,.14,.76,-w/3+i*w/3,.69,-.02,materialWS(color,.95));fpsScene.add(g);obstacleWS(x,z,Math.abs(Math.sin(ry))>.5?1.2:w,Math.abs(Math.sin(ry))>.5?w:1.2,0,1.2);return g;}
+    function sofaWS(x,z,ry=0,color=0x364655,w=3){const g=new THREE.Group();g.position.set(x,0,z);g.rotation.y=ry;boxWS(g,w,.4,.85,0,.43,0,color);boxWS(g,w,.8,.22,0,.78,-.48,color);for(const a of [-1,1])boxWS(g,.23,.6,1.05,a*(w/2-.1),.6,0,color);for(let i=0;i<3;i++)boxWS(g,w/3-.08,.14,.76,-w/3+i*w/3,.69,-.02,materialWS(color,.95));fpsScene.add(g);obstacleWS(x,z,Math.abs(Math.sin(ry))>.5?1.2:w,Math.abs(Math.sin(ry))>.5?w:1.2,0,1.2);return g;}
     function lightPanelWS(x,z,w=3,color=0xdbeeff){boxWS(fpsScene,w,.05,1.1,x,4.92,z,glowWS(color,1.7));}
     function pointWS(color,intensity,x,y,z,distance=25){const l=new THREE.PointLight(color,intensity,distance,2);l.position.set(x,y,z);fpsScene.add(l);return l;}
     function npcWS(name,x,z,style='casual',color=0x3d6476,ry=0){
@@ -9067,8 +9069,8 @@ window.WorldStreetAssets={"models":{"male":"Z2xURgIAAACguSwAxMcAAEpTT057ImFzc2V0
     function hospitalWS(){panelWS('hospital','Recepção do hospital',`<p>Enfermeira Helena: “Podemos cuidar de você agora. O atendimento é gratuito em Tropicalia Brazilliensis.”</p><div class="ws-row"><span>Saúde do personagem</span><strong>${health}%</strong></div><div class="ws-actions"><button class="ws-btn primary" id="wsHeal">Receber atendimento</button><button class="ws-btn" id="wsCheckup">Perguntar sobre a enfermaria</button></div><p id="wsError" class="ws-error"></p>`);$('wsHeal').onclick=()=>{health=100;isDrunk=false;clearTimeout(drunkTimer);saveWS();closeWS();toastWS('Atendimento concluído. Saúde recuperada para 100%.');};$('wsCheckup').onclick=()=>errorWS('Você pode visitar os leitos, divisórias, soros e monitores da enfermaria.');}
     function bankWS(){panelWS('bank','Atendimento bancário',`<p>Seu saldo bancário fica separado do dinheiro disponível para compras.</p><div class="ws-row"><span>Dinheiro disponível</span><strong id="wsBankCash">${money(balance)}</strong></div><div class="ws-row"><span>Depositado</span><strong id="wsBankSaved">${money(WS.bank)}</strong></div><label for="wsAmount">Valor</label><input id="wsAmount" type="number" min="0.01" step="0.01" value="100"><div class="ws-actions"><button class="ws-btn primary" id="wsDeposit">Depositar</button><button class="ws-btn" id="wsWithdraw">Sacar</button></div><p id="wsError" class="ws-error" role="status"></p>`,'BANCO ATLÂNTICO / SERVIÇOS');$('wsDeposit').onclick=()=>transferWS(true);$('wsWithdraw').onclick=()=>transferWS(false);}
     function transferWS(deposit){const amount=Number($('wsAmount').value),v=Math.round(amount*100)/100;if(!safeNumber(v,.01,1e10)||!Number.isFinite(amount)){errorWS('Informe um valor positivo válido.');return;}if((deposit?balance:WS.bank)+1e-7<v){errorWS('Saldo insuficiente.');return;}if(deposit){balance=Math.max(0,balance-v);WS.bank+=v;}else{WS.bank=Math.max(0,WS.bank-v);balance+=v;}$('wsBankCash').textContent=money(balance);$('wsBankSaved').textContent=money(WS.bank);errorWS(deposit?'Depósito realizado.':'Saque realizado.');saveWS();}
-    function vaultWS(){panelWS('vault','Cofre do banco',`<p>Uma porta de aço com travas radiais protege o cofre. O acesso está restrito à equipe do banco.</p><p class="ws-note">Consequências simuladas: chance de sucesso de 30%. O fracasso pode custar até $3.999 e 20 pontos de saúde.</p><div class="ws-actions"><button class="ws-btn danger" id="wsRob">Tentar assalto no jogo</button><button class="ws-btn" id="wsLeaveVault">Voltar</button></div>`);$('wsLeaveVault').onclick=closeWS;$('wsRob').onclick=()=>{closeWS();if(Math.random()>.7){const gain=Math.floor(Math.random()*5000)+2000;balance+=gain;toastWS('Assalto fictício bem-sucedido: '+money(gain)+'.');}else{const loss=Math.min(balance,Math.floor(Math.random()*3000)+1000);balance-=loss;health=Math.max(0,health-20);toastWS('O alarme disparou. Perda: '+money(loss)+' e 20 de saúde.');}saveWS();};}
-    function cityWS(){panelWS('city','Conselho da Cidadela',`<p>Valentina: “Invista em infraestrutura para expandir a cidade.”</p><div class="ws-row"><span>Nível de infraestrutura</span><strong>${WS.cityLevel}</strong></div><div class="ws-row"><span>Disponível</span><strong>${money(balance)}</strong></div><p>Projeto de infraestrutura: aporte de $1.000, retorno de $1.500 em 2 segundos.</p><p class="ws-note">Projetos pendentes: ${WS.projects.length}/3. Os prazos ficam salvos mesmo se você fechar o jogo.</p><div class="ws-actions"><button class="ws-btn primary" id="wsInvest">Investir $1.000</button></div><p id="wsError" class="ws-error"></p>`);$('wsInvest').onclick=()=>{if(WS.projects.length>=3){errorWS('Aguarde a conclusão de um projeto.');return;}if(!buyWS(1000))return;WS.projects.push({due:Date.now()+2000,payout:1500});saveWS();closeWS();toastWS('Projeto aprovado. Investimento de $1.000 realizado.');};}
+    function vaultWS(){panelWS('vault','Cofre do banco',`<p>Uma porta de aço com travas radiais protege o cofre. O acesso está restrito à equipe do banco.</p><p class="ws-note">Consequências simuladas: chance de sucesso de 30%. O fracasso pode custar até ◈ 3.999 e 20 pontos de saúde.</p><div class="ws-actions"><button class="ws-btn danger" id="wsRob">Tentar assalto no jogo</button><button class="ws-btn" id="wsLeaveVault">Voltar</button></div>`);$('wsLeaveVault').onclick=closeWS;$('wsRob').onclick=()=>{closeWS();if(Math.random()>.7){const gain=Math.floor(Math.random()*5000)+2000;balance+=gain;toastWS('Assalto fictício bem-sucedido: '+money(gain)+'.');}else{const loss=Math.min(balance,Math.floor(Math.random()*3000)+1000);balance-=loss;health=Math.max(0,health-20);toastWS('O alarme disparou. Perda: '+money(loss)+' e 20 de saúde.');}saveWS();};}
+    function cityWS(){panelWS('city','Conselho da Cidadela',`<p>Valentina: “Invista em infraestrutura para expandir a cidade.”</p><div class="ws-row"><span>Nível de infraestrutura</span><strong>${WS.cityLevel}</strong></div><div class="ws-row"><span>Disponível</span><strong>${money(balance)}</strong></div><p>Projeto de infraestrutura: aporte de ◈ 1.000, retorno de ◈ 1.500 em 2 segundos.</p><p class="ws-note">Projetos pendentes: ${WS.projects.length}/3. Os prazos ficam salvos mesmo se você fechar o jogo.</p><div class="ws-actions"><button class="ws-btn primary" id="wsInvest">Investir ◈ 1.000</button></div><p id="wsError" class="ws-error"></p>`);$('wsInvest').onclick=()=>{if(WS.projects.length>=3){errorWS('Aguarde a conclusão de um projeto.');return;}if(!buyWS(1000))return;WS.projects.push({due:Date.now()+2000,payout:1500});saveWS();closeWS();toastWS('Projeto aprovado. Investimento de ◈ 1.000 realizado.');};}
     function clubTalkWS(npc){panelWS('club',npc.name+' / SkyDance',`<p>“Gosto da música daqui e da vista da praia. Vamos conversar ou dançar?”</p><div class="ws-actions"><button class="ws-btn primary" id="wsDance">Convidar para dançar</button><button class="ws-btn" id="wsChat">Conversar</button><button class="ws-btn" id="wsLounge">Perguntar sobre o lounge</button></div>`,'SKYDANCE / ENCONTROS E MÚSICA');$('wsDance').onclick=()=>danceWS(npc.name);$('wsChat').onclick=()=>dialogueWS(npc.name,'O centro tem uma energia diferente durante o dia. À noite, a turma se encontra aqui para ouvir a DJ Aurora e colocar a conversa em dia.');$('wsLounge').onclick=()=>dialogueWS(npc.name,'Os sofás e as espreguiçadeiras ficam nas laterais. É um lugar mais tranquilo para descansar da pista.');}
     function danceWS(name){closeWS();WS.gesture='dance';WS.gestureUntil=WS.time+5;toastWS('Você está dançando com '+name+'.');}
     function travelWS(){panelWS('travel','Explore Tropicalia Brazilliensis',`<p>Escolha um destino. Você chegará à entrada, pronto para explorar a pé.</p><div class="ws-grid">${Object.entries(WS.places).map(([key,p])=>`<button class="ws-card" data-dest="${key}"><span>↗</span><strong>${p.label}</strong><small>${p.sub}</small></button>`).join('')}<button class="ws-card" data-dest="Praia"><span>↗</span><strong>Praia Esmeralda</strong><small>Mar · natação · píer · pub</small></button><button class="ws-card" data-dest="Carro"><span>↗</span><strong>A Besta</strong><small>Dirigir pelo distrito central</small></button></div><p class="ws-note">1: praia · 2: cidade · E: interagir ou entrar · Espaço: mapa</p>`,'GUIA DA CIDADE / VIAGEM RÁPIDA');$('wsPanel').querySelectorAll('[data-dest]').forEach(b=>b.onclick=()=>goWS(b.dataset.dest));}
@@ -9415,9 +9417,9 @@ window.WorldStreetAssets={"models":{"male":"Z2xURgIAAACguSwAxMcAAEpTT057ImFzc2V0
     environmentWS=function(){if(WS.env)return;const pmrem=new THREE.PMREMGenerator(fpsRenderer);pmrem.compileEquirectangularShader();WS.env=pmrem.fromEquirectangular(Real.hdr);Real.keep.add(WS.env.texture);pmrem.dispose();};
     const originalBaseReal=baseSceneWS;
     baseSceneWS=function(interior=false,dark=false){
-      originalBaseReal(interior,dark);fpsRenderer.toneMappingExposure=.85;
-      if(!interior){const skies=[];fpsScene.traverse(o=>{if(o.isMesh&&o.geometry.type==='SphereGeometry'&&o.material.isShaderMaterial)skies.push(o);});for(const sky of skies){fpsScene.remove(sky);sky.geometry.dispose();sky.material.dispose();}fpsScene.background=Real.hdr;fpsScene.fog=new THREE.FogExp2(0xb9bfbe,.002);}
-      fpsScene.traverse(o=>{if(o.isHemisphereLight)o.intensity=interior?(dark?.13:.32):.58;if(o.isDirectionalLight){o.intensity=1.3;o.color.set(0xffe8cf);o.shadow.mapSize.set(2048,2048);o.shadow.bias=-.00012;o.shadow.normalBias=.025;}});
+      originalBaseReal(interior,dark);fpsRenderer.toneMappingExposure=interior?.88:.72;
+      if(!interior){const skies=[];fpsScene.traverse(o=>{if(o.isMesh&&o.geometry.type==='SphereGeometry'&&o.material.isShaderMaterial)skies.push(o);});for(const sky of skies){fpsScene.remove(sky);sky.geometry.dispose();sky.material.dispose();}fpsScene.background=Real.hdr;fpsScene.fog=new THREE.FogExp2(0xb9bfbe,.00085);}
+      fpsScene.traverse(o=>{if(o.isHemisphereLight)o.intensity=interior?(dark?.13:.32):.58;if(o.isDirectionalLight){o.intensity=1.05;o.color.set(0xffe8cf);o.shadow.mapSize.set(2048,2048);o.shadow.bias=-.00012;o.shadow.normalBias=.025;}});
     };
     function initPostReal(){if(Real.composer||WS.prefs.quality==='leve')return;const c=new THREE.EffectComposer(fpsRenderer),ao=new THREE.SSAOPass(fpsScene,fpsCamera,innerWidth,innerHeight);ao.kernelRadius=.65;ao.minDistance=.001;ao.maxDistance=.035;ao.normalMaterial.skinning=true;c.addPass(ao);const gamma=new THREE.ShaderPass(THREE.GammaCorrectionShader);c.addPass(gamma);Real.composer=c;Real.ao=ao;}
     function renderReal(){if(Real.composer&&WS.prefs.quality!=='leve')Real.composer.render();else fpsRenderer.render(fpsScene,fpsCamera);}
@@ -9440,7 +9442,7 @@ window.WorldStreetAssets={"models":{"male":"Z2xURgIAAACguSwAxMcAAEpTT057ImFzc2V0
       const g=new THREE.Group(),panes=[],frames=[],stone=surfaceWS('stucco',color,.88),trim=materialWS(0x596361,.4,.65);boxWS(g,w,h,d,0,h/2,0,stone);boxWS(g,w+.35,.23,d+.35,0,h+.1,0,materialWS(0x47514f,.8));
       const cols=Math.max(2,Math.floor(w/2.9)),rows=Math.max(2,Math.floor((h-1)/3.1));
       for(let row=0;row<rows;row++)for(let col=0;col<cols;col++){const x=-w/2+(col+.5)*w/cols,y=2+row*3.1,bw=Math.min(1.8,w/cols-.45);for(const side of [-1,1]){panes.push([x,y,side*(d/2+.026),bw,1.8,.065]);frames.push([x,y-.98,side*(d/2+.09),bw+.28,.12,.22]);frames.push([x,y,side*(d/2+.08),.055,1.9,.1]);}}
-      instancesReal(g,panes,glassReal());instancesReal(g,frames,trim);for(const side of [-1,1])boxWS(g,.22,h,.26,side*(w/2-.08),h/2,d/2+.08,trim);return g;
+      const sidePanes=[],sideFrames=[],sp=Math.max(2,Math.floor(d/3.15));for(let row=0;row<rows;row++)for(let col=0;col<sp;col++){const z=-d/2+(col+.5)*d/sp,y=2+row*3.1;for(const side of [-1,1]){sidePanes.push([side*(w/2+.027),y,z,.06,1.8,Math.min(d/sp-.45,1.8)]);sideFrames.push([side*(w/2+.10),y-.96,z,.24,.11,Math.min(d/sp-.15,2)]);}}instancesReal(g,panes.concat(sidePanes),glassReal());instancesReal(g,frames.concat(sideFrames),trim);for(const side of [-1,1])boxWS(g,.22,h,.26,side*(w/2-.08),h/2,d/2+.08,trim);for(let y=3.15;y<h-1;y+=6.2){boxWS(g,w+.12,.13,d+.12,0,y,0,surfaceWS('concrete',0x879091,.9));}boxWS(g,2.7,2.45,.14,0,1.23,d/2+.11,glassReal());boxWS(g,3.4,.2,1.15,0,2.7,d/2+.62,trim);boxWS(g,Math.min(w*.34,3),.6,Math.min(d*.42,4),0,h+.4,0,surfaceWS('concrete',0x9daba9,.92));return g;
     };
     facadeWS=function(key,p){
       const front=p.z+p.d/2,wall=surfaceWS(key==='Bar'?'brick':'stucco',p.color,.88),stone=surfaceWS('marble',0xc1bca9,.8),metal=materialWS(0x404c50,.35,.7),panes=[],frames=[];
@@ -9460,8 +9462,8 @@ window.WorldStreetAssets={"models":{"male":"Z2xURgIAAACguSwAxMcAAEpTT057ImFzc2V0
       oldRoomReal(w,d,floor,wall,dark,h);const paint=surfaceWS('stucco',wall,.95);for(const o of fpsScene.children){if(o.isMesh&&o.scale.y>3&&(o.scale.x<.6||o.scale.z<.6)){o.material=paint;o.geometry=geometryReal(o.scale.x,o.scale.y,o.scale.z,paint,false);}}
       if(!dark&&floor!=='wood')for(let x=-w/2+1;x<w/2;x+=2)boxWS(fpsScene,.018,.025,d-.5,x,h-.085,0,materialWS(0x4c5652,.95));if(!dark&&floor!=='wood')for(let z=-d/2+1;z<d/2;z+=2)boxWS(fpsScene,w-.5,.025,.018,0,h-.085,z,materialWS(0x4c5652,.95));
     };
-    chairWS=function(x,z,ry=0,color=0x26333a){const g=new THREE.Group();g.position.set(x,0,z);g.rotation.y=ry;const fabric=surfaceWS('fabric',color,.95),metal=materialWS(0x3c4547,.33,.75);boxWS(g,.62,.13,.6,0,.53,0,fabric);boxWS(g,.6,.61,.14,0,.88,.23,fabric);for(const s of [-1,1]){cylWS(g,.025,.5,s*.24,.27,-.22,metal);cylWS(g,.025,.5,s*.24,.27,.2,metal);}fpsScene.add(g);return g;};
-    sofaWS=function(x,z,ry=0,color=0x364655,w=3){const g=new THREE.Group();g.position.set(x,0,z);g.rotation.y=ry;const leather=surfaceWS('leather',color,.75),metal=materialWS(0x333d3d,.3,.75);boxWS(g,w,.28,.94,0,.36,0,leather);boxWS(g,w,.72,.23,0,.81,.44,leather);for(const s of [-1,1]){boxWS(g,.23,.53,1.04,s*(w/2-.1),.6,0,leather);cylWS(g,.025,.22,s*(w/2-.25),.11,.32,metal);cylWS(g,.025,.22,s*(w/2-.25),.11,-.32,metal);}for(let i=0;i<3;i++)boxWS(g,w/3-.045,.19,.78,-w/3+i*w/3,.59,-.05,leather);fpsScene.add(g);const vertical=Math.abs(Math.sin(ry))>.5;obstacleWS(x,z,vertical?1.2:w,vertical?w:1.2,0,1.2);return g;};
+    chairWS=function(x,z,ry=0,color=0x26333a){const g=new THREE.Group();g.position.set(x,0,z);g.rotation.y=ry;const fabric=surfaceWS('fabric',color,.95),metal=materialWS(0x3c4547,.33,.75);boxWS(g,.62,.13,.6,0,.53,0,fabric);boxWS(g,.6,.61,.14,0,.88,-.23,fabric);for(const s of [-1,1]){cylWS(g,.025,.5,s*.24,.27,-.22,metal);cylWS(g,.025,.5,s*.24,.27,.2,metal);}fpsScene.add(g);return g;};
+    sofaWS=function(x,z,ry=0,color=0x364655,w=3){const g=new THREE.Group();g.position.set(x,0,z);g.rotation.y=ry;const leather=surfaceWS('leather',color,.75),metal=materialWS(0x333d3d,.3,.75);boxWS(g,w,.28,.94,0,.36,0,leather);boxWS(g,w,.72,.23,0,.81,-.44,leather);for(const s of [-1,1]){boxWS(g,.23,.53,1.04,s*(w/2-.1),.6,0,leather);cylWS(g,.025,.22,s*(w/2-.25),.11,.32,metal);cylWS(g,.025,.22,s*(w/2-.25),.11,-.32,metal);}for(let i=0;i<3;i++)boxWS(g,w/3-.045,.19,.78,-w/3+i*w/3,.59,-.05,leather);fpsScene.add(g);const vertical=Math.abs(Math.sin(ry))>.5;obstacleWS(x,z,vertical?1.2:w,vertical?w:1.2,0,1.2);return g;};
     bedWS=function(x,z){
       const metal=materialWS(0xa6b8b4,.32,.6),cloth=surfaceWS('fabric',0xd9e0d8,.95),blanket=surfaceWS('fabric',0x7a9d9a,.95);boxWS(fpsScene,1.95,.17,3.45,x,.56,z,metal,true);boxWS(fpsScene,1.87,.23,3.3,x,.77,z,cloth);boxWS(fpsScene,1.84,.105,2.15,x,.92,z+.5,blanket);boxWS(fpsScene,1.26,.17,.55,x,.98,z-1.12,cloth);
       for(const end of [-1,1]){const rail=cylWS(fpsScene,.035,1.95,x,.92,z+end*1.76,metal);rail.rotation.z=Math.PI/2;for(const side of [-1,1]){cylWS(fpsScene,.027,.55,x+side*.92,.71,z+end*1.76,metal);const wheel=cylWS(fpsScene,.11,.07,x+side*.72,.17,z+end*1.4,0x252e32);wheel.rotation.z=Math.PI/2;}}
@@ -9761,6 +9763,7 @@ function terrainMapSpaceWS(){const c=document.createElement('canvas');c.width=c.
 
 // Modelagem dimensional da Starbase e dos veículos; nenhuma dependência remota.
 function rocketSpaceWS(d,booster=true){
+  if(d.name.startsWith('BlueSkyShip'))return blueSkyRocketWS(d,booster);
   const g=new THREE.Group(),ship=new THREE.Group(),stage=new THREE.Group(),flames=[];g.userData={ship,booster:stage,flames,design:d};
   const steel=new THREE.MeshPhysicalMaterial({color:0xb8c1c5,metalness:.91,roughness:.3,clearcoat:.5}),black=new THREE.MeshStandardMaterial({color:0x111719,roughness:.92}),white=new THREE.MeshStandardMaterial({color:0xe0e3df,roughness:.45,metalness:.22});
   const r=d.diameter/2,bh=d.boosterHeight,sh=d.shipHeight,base=booster?bh:0;
@@ -9774,11 +9777,30 @@ function rocketSpaceWS(d,booster=true){
   for(let i=0;i<d.upperEngines;i++){const a=i*2*Math.PI/d.upperEngines,rad=d.upperEngines===1?0:r*.5;const e=cylinder(ship,i<3?.42:.64,i<3?.62:1,1.6,.3,black,24);e.position.set(Math.cos(a)*rad,.3,Math.sin(a)*rad);const flame=cylinder(ship,.44,1.6,50,-25.3,new THREE.MeshBasicMaterial({color:0xa4b9ff,transparent:true,opacity:.85,depthWrite:false}),16);flame.position.x=e.position.x;flame.position.z=e.position.z;flame.visible=false;flame.userData.upper=true;flame.userData.dynamic=true;flames.push(flame);}
   for(let y=1;y<sh-12;y+=1.8){const ring=new THREE.Mesh(new THREE.TorusGeometry(r+.014,.014,4,48),steel);ring.rotation.x=Math.PI/2;ring.position.y=y;ship.add(ring);}ship.position.y=base;g.add(stage,ship);if(d.name.startsWith('BlueSkyShip')){const graphite=new THREE.MeshStandardMaterial({color:0x343b40,metalness:.55,roughness:.45});for(let i=0;i<4;i++){const a=i*Math.PI/2;const fin=new THREE.Mesh(new THREE.BoxGeometry(.38,bh*.42,r*.55),graphite);fin.position.set(Math.sin(a)*(r+.65),bh*.23,Math.cos(a)*(r+.65));fin.rotation.y=a;stage.add(fin);}const band=new THREE.Mesh(new THREE.CylinderGeometry(r+.05,r+.05,1.5,1.5,48),new THREE.MeshStandardMaterial({color:0x4c6072,metalness:.75,roughness:.38}));band.position.y=base?base-.7:1;stage.add(band);}mergeSpaceWS(stage);mergeSpaceWS(ship);return g;
 }
+/* BlueSkyShip — geometria autoral baseada nas referências do proprietário (não reutiliza modelos KSP). */
+function blueSkyRocketWS(d,withBooster=true){
+ const g=new THREE.Group(),ship=new THREE.Group(),stage=new THREE.Group(),flames=[];g.userData={ship,booster:stage,flames,design:d};
+ const r=d.diameter/2,b=d.boosterHeight,h=d.shipHeight,metal=new THREE.MeshStandardMaterial({color:0x9ba0a3,metalness:.63,roughness:.42}),dark=new THREE.MeshStandardMaterial({color:0x141a20,metalness:.35,roughness:.48}),light=new THREE.MeshStandardMaterial({color:0xd5d6d0,metalness:.31,roughness:.52}),blue=new THREE.MeshStandardMaterial({color:0x284b67,metalness:.35,roughness:.46}),glass=new THREE.MeshStandardMaterial({color:0x172a3b,metalness:.65,roughness:.25});
+ function cyl(parent,x,z,y,height,a,c,mat,seg=40){const m=new THREE.Mesh(new THREE.CylinderGeometry(a,c,height,seg),mat);m.position.set(x,y,z);m.castShadow=true;m.receiveShadow=true;parent.add(m);return m;}
+ function ring(parent,x,z,y,rad,thick,mat){const m=new THREE.Mesh(new THREE.TorusGeometry(rad,thick,6,32),mat);m.rotation.x=Math.PI/2;m.position.set(x,y,z);parent.add(m);}
+ function block(parent,x,y,z,w,hh,dd,mat){const m=new THREE.Mesh(new THREE.BoxGeometry(w,hh,dd),mat);m.position.set(x,y,z);m.castShadow=true;parent.add(m);return m;}
+ function flame(parent,x,z,upper){const m=cyl(parent,x,z,upper?-25:-30,upper?50:60,.32,1.04,new THREE.MeshBasicMaterial({color:0xb8a9ff,transparent:true,opacity:.85,depthWrite:false}),12);m.visible=false;m.userData.dynamic=true;m.userData.upper=upper;flames.push(m);}
+ if(withBooster){const core=r*.66,collar=r*.83,lower=b*.54; cyl(stage,0,0,b/2,b,core,core,dark);cyl(stage,0,0,b*.77,b*.46,collar,core,metal);cyl(stage,0,0,b*.92,b*.12,core,collar,dark);for(let y=3;y<b;y+=4.2)ring(stage,0,0,y,core+.025,.045,metal);
+  for(let k=0;k<4;k++){const a=k*Math.PI/2+Math.PI/4,x=Math.cos(a)*r*1.16,z=Math.sin(a)*r*1.16,rad=r*.48;cyl(stage,x,z,lower*.45,lower*.9,rad,rad,metal);cyl(stage,x,z,lower*.95,lower*.1,.11,rad,dark);cyl(stage,x,z,lower*.06,2.5,rad*.95,rad*1.08,dark);for(let y=3;y<lower*.89;y+=3.9)ring(stage,x,z,y,rad+.025,.04,dark);for(let j=0;j<3;j++){const oy=5+j*lower*.25;block(stage,x*.75,oy,z*.75,1.15,1.1,1.15,dark);}const e=cyl(stage,x,z,.65,1.5,rad*.49,rad*.7,dark,24);ring(stage,x,z,2.2,rad,.07,light);}
+  for(let k=0;k<d.engines;k++){const pod=k%4,a=pod*Math.PI/2+Math.PI/4,t=k*2.399,rad=r*.29,px=Math.cos(a)*r*1.16+Math.cos(t)*rad,pz=Math.sin(a)*r*1.16+Math.sin(t)*rad;cyl(stage,px,pz,.28,1.1,.25,.42,dark,16);flame(stage,px,pz,false);}
+ }
+ const neck=r*.57,capsule=r*.91,transition=h*.52;cyl(ship,0,0,transition/2,transition,neck,neck,dark);for(let y=2;y<transition;y+=3.1)ring(ship,0,0,y,neck+.02,.035,metal);cyl(ship,0,0,transition+1.15,2.3,capsule,neck,metal);cyl(ship,0,0,transition+2.3+(h-transition-8)/2,h-transition-8,capsule,capsule,d.kind==='hls'?light:metal);const noseHeight=5.7;const nose=new THREE.Mesh(new THREE.LatheGeometry([[capsule,0],[capsule*.92,1.4],[capsule*.65,3.5],[capsule*.2,5.2],[.08,noseHeight]].map(p=>new THREE.Vector2(...p)),48),dark);nose.position.y=h-noseHeight;ship.add(nose);
+ ring(ship,0,0,transition+3,capsule+.035,.11,blue);ring(ship,0,0,h-6.1,capsule+.025,.075,blue);for(let k=0;k<4;k++){const a=k*Math.PI/2;const m=block(ship,Math.sin(a)*(capsule+.02),h-7.6,Math.cos(a)*(capsule+.02),.78,.85,.045,glass);m.rotation.y=a;}
+ for(let k=0;k<d.upperEngines;k++){const a=k*Math.PI*2/d.upperEngines,x=Math.cos(a)*neck*.68,z=Math.sin(a)*neck*.68;cyl(ship,x,z,.35,1.45,.28,.48,dark,20);flame(ship,x,z,true);}
+ if(d.kind==='hls'){for(let k=0;k<4;k++){const a=k*Math.PI/2;const leg=cyl(ship,Math.cos(a)*neck*1.35,Math.sin(a)*neck*1.35,2,4.5,.10,.14,metal);leg.rotation.z=Math.cos(a)*.28;leg.rotation.x=Math.sin(a)*.28;}}
+ ship.position.y=withBooster?b:0;g.add(stage,ship);mergeSpaceWS(stage);mergeSpaceWS(ship);return g;
+}
+
 function starbaseSpaceWS(parent,design=AstroWS.presets[0]){
   const g=new THREE.Group();parent.add(g);const metal=new THREE.MeshStandardMaterial({color:0x727d80,metalness:.65,roughness:.5}),cement=new THREE.MeshStandardMaterial({color:0x9b9b8f,roughness:1}),dark=new THREE.MeshStandardMaterial({color:0x262d2f,roughness:.8}),sand=new THREE.MeshStandardMaterial({color:0x8e9676,roughness:1});
   function box(w,h,d,x,y,z,mat=metal){const m=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),mat);m.position.set(x,y,z);m.castShadow=h<150;m.receiveShadow=true;g.add(m);return m;}
   function beam(a,b,r=.35){const v1=new THREE.Vector3(...a),v2=new THREE.Vector3(...b),v=v2.clone().sub(v1),m=new THREE.Mesh(new THREE.CylinderGeometry(r,r,v.length(),6),metal);m.position.copy(v1).add(v2).multiplyScalar(.5);m.quaternion.setFromUnitVectors(new THREE.Vector3(0,1,0),v.normalize());g.add(m);}
-  sand.map=terrainMapSpaceWS();box(360,.3,420,0,-.2,0,sand);box(70,.4,85,30,0,-35,cement);box(16,.5,260,-20,0,22,dark);
+  sand.map=terrainMapSpaceWS();box(360,.3,420,0,-.2,0,sand);cement.map=textureWS('concrete');metal.roughness=.58;box(70,.4,85,30,0,-35,cement);for(let i=0;i<7;i++){box(65,.045,.12,30,.23,-72+i*12, dark);}for(const side of [-1,1])box(.23,.055,79,30+side*32,.24,-35,new THREE.MeshStandardMaterial({color:0xd4a13f,roughness:.8}));box(16,.5,260,-20,0,22,dark);
   const towerX=48,towerZ=-45;
   for(const x of [-6,6])for(const z of [-6,6])box(.8,145,.8,towerX+x,72.5,towerZ+z);
   for(let y=4;y<145;y+=11){box(13,.55,13,towerX,y,towerZ);for(const side of [-1,1]){beam([towerX-6,y,towerZ+side*6],[towerX+6,y+11,towerZ+side*6]);beam([towerX+side*6,y,towerZ-6],[towerX+side*6,y+11,towerZ+6]);}}
@@ -9925,7 +9947,7 @@ const drawMapBeforeRepairWS=desenhar2D;desenhar2D=function(){syncPlacesMapRepair
 Real.repairs={mapEntries:()=>objetos2D.map(o=>({...o})),makeVehicle:(color=0x10151a,limousine=true)=>modernCarLiving(color,limousine),loft:loftLiving};
 
 // Acesso contínuo ao setor sul: mesmos limites para caminhar, dirigir e mapear.
-const AccessWS={build:'20261221-horizonte-v7-r3',bounds:{minX:-148,maxX:720,minZ:-245,maxZ:260},mapZMin:-120,mapZSpan:290};
+const AccessWS={build:'20261221-horizonte-v7-r6',bounds:{minX:-148,maxX:720,minZ:-245,maxZ:260},mapZMin:-120,mapZSpan:290};
 WS.cityBounds=AccessWS.bounds;document.documentElement.dataset.worldstreetBuild=AccessWS.build;
 const accessFacadeBefore=facadeWS;facadeWS=function(key,p){const at=fpsScene.children.length;accessFacadeBefore(key,p);if(['Starbase','COET'].includes(key)){const title=key==='Starbase'?'AURORA MERIDIAN':'COET · OBSERVATÓRIO ESPACIAL';signWS(title,p.x,p.h*.65,p.z-p.d/2-.12,Math.min(p.w-2,20),1.7,'#d3e6ee',Math.PI);for(const side of [-1,1])signWS(key==='COET'?'COET':'AURORA MERIDIAN',p.x+side*(p.w/2+.12),p.h*.65,p.z,12,1.5,'#d3e6ee',side*Math.PI/2);for(const o of fpsScene.children.slice(at)){o.userData.place=key;o.name=key+' / '+(o.name||o.type);}}};
 const accessCityBefore=buildCityWS;buildCityWS=function(){accessCityBefore();const concrete=surfaceWS('concrete',0xb7bbad,.95),road=surfaceWS('asphalt',0xffffff,.98),metal=materialWS(0x4c646b,.55,.5);boxWS(fpsScene,312,.2,56,0,-.14,142,concrete);boxWS(fpsScene,310,.04,12,0,.002,132,road);boxWS(fpsScene,18,.04,18,0,.003,133,road);for(const x of [-128,128])boxWS(fpsScene,12,.04,60,x,.003,102,road);for(let x=-145;x<150;x+=10)boxWS(fpsScene,4,.015,.12,x,.032,132,0xd2b981);for(const z of [125.7,138.3])boxWS(fpsScene,310,.16,.28,0,.04,z,concrete);for(const key of ['Starbase','COET']){const p=WS.places[key];boxWS(fpsScene,4,.055,10,p.x,.01,120,concrete);for(const side of [-1,1]){const lamp=makeStreetLight(p.x+side*(p.w/2+3),123);fpsScene.add(lamp);}}
@@ -9941,18 +9963,18 @@ Real.access={...AccessWS,worldToMap:(x,z)=>({x:(x+150)/300*780+10,y:(z+120)/290*
 
 /* WorldStreet — Expansão Horizonte / 21-12-2026.
  * Extensão da cena original, economia e veículos lúdicos. */
-const HorizonWS={vehicles:[],pilot:null,pad:null,flight:null,countdown:null,farms:[],inventory:{},lastHarvest:{},build:'20261221-horizonte-v7-r3'};
+const HorizonWS={vehicles:[],pilot:null,pad:null,flight:null,countdown:null,farms:[],inventory:{},lastHarvest:{},build:'20261221-horizonte-v7-r6'};
 const Hplaces=[
  {name:'Cosmodromo Aurora Meridian',x:292,z:-150,yaw:-Math.PI/2,pitch:.37,desc:'Centro espacial a céu aberto'},
- {name:'Vila Vale do Cedro',x:480,z:8,desc:'Centro urbano, comércio e arena'},
- {name:'Estância Santa Brisa',x:507,z:146,desc:'Agropecuária e indústria'},
- {name:'Reserva Mata do Sol',x:674,z:100,desc:'Fauna e floresta'},
+ {name:'Vila Vale do Cedro',x:480,z:8,yaw:Math.PI,desc:'Centro urbano, comércio e arena'},
+ {name:'Estância Santa Brisa',x:540,z:142,yaw:-Math.PI/2,desc:'Agropecuária e indústria'},
+ {name:'Reserva Mata do Sol',x:674,z:100,yaw:Math.PI,desc:'Fauna e floresta'},
  {name:'Guarnição Arco Atlântico',x:340,z:119,desc:'Base militar e aeródromo'}
 ];
 function hBox(w,h,d,x,y,z,c,solid=false,parent=fpsScene){return boxWS(parent,w,h,d,x,y,z,c,solid);}
-function hSign(label,x,z,w=8){signWS(label,x,3,z,w,.9,'#eef1d8');}
+function hSign(label,x,z,w=8){for(const side of [-1,1])hBox(.12,2.7,.12,x+side*w*.39,1.35,z-.12,0x424c51);signWS(label,x,2.85,z,w,Math.max(.85,w*.11),'#eef1d8');}
 function hRoad(x,z,w,d){hBox(w,.04,d,x,.04,z,surfaceWS('asphalt',0xffffff,.98));if(w>d){for(let i=x-w/2+5;i<x+w/2;i+=12)hBox(5,.015,.12,i,.069,z,0xe6cf8e);}else{for(let i=z-d/2+5;i<z+d/2;i+=12)hBox(.12,.015,5,x,.069,i,0xe6cf8e);}}
-function hBuilding(x,z,w,h,d,c,label){const b=makeBuilding(w,h,d,c);b.position.set(x,0,z);fpsScene.add(b);obstacleWS(x,z,w,d,0,h);if(label)hSign(label,x,z+d/2+.2,Math.min(w-1,15));return b;}
+function hBuilding(x,z,w,h,d,c,label){const b=makeBuilding(w,h,d,c);b.position.set(x,0,z);fpsScene.add(b);obstacleWS(x,z,w,d,0,h);if(label)signWS(label,x,3,z+d/2+.2,Math.min(w-1,15),1.2,'#eef1d8');return b;}
 function hTree(x,z,i){const g=streetTreeLiving(x,z,.8+(i%4)*.17,i%7);return g;}
 function hSeed(seed){return randomLiving(seed);}
 function hFarm(x,z,kind,index){const w=27,d=37,r=hSeed(200+index);hBox(w,.08,d,x,.012,z,0x654d32);const items=[];for(let row=0;row<9;row++)for(let col=0;col<12;col++){const px=x-w/2+2+row*2.7,pz=z-d/2+2+col*2.8,ht=kind==='Cacau'?1.8:kind==='Cana'?1.4:.32+r()*.58;items.push([px,ht/2,pz,kind==='Cacau'?1.25:.48,ht,kind==='Cacau'?1.1:.48]);}instancesReal(fpsScene,items,materialWS([0x6a8a3e,0x638748,0x92a64c,0xb5a05c,0x8c9c55,0x4b743c][index%6],.92));hSign(kind,x,z+d/2+1,5);const farm={kind,x,z,rate:6+index,price:12+index*5};HorizonWS.farms.push(farm);targetWS('Colher '+kind,x,z+d/2+3,()=>hHarvest(farm),4);}
@@ -9983,7 +10005,7 @@ function hRocketSelect(i){const d=AstroWS.presets[i];if(!d||!HorizonWS.pad)retur
 function hPadTick(){if(!HorizonWS.pad)return;const f=HorizonWS.flight;if(!f)return;const t=WS.time;let dt=Math.min(.05,Math.max(0,t-(HorizonWS.lastT??t)));HorizonWS.lastT=t;if(HorizonWS.countdown!==null){HorizonWS.countdown-=dt;if(HorizonWS.countdown<=0){HorizonWS.countdown=null;f.active=true;f.status='Decolagem';toastWS('Ignição · '+f.design.name);}}if(f.active)AstroWS.step(f,dt);const tel=AstroWS.telemetry(f),r=HorizonWS.pad.userData.rocket,a=Math.atan2(f.x,f.y)-7.2921159e-5*f.t;const altitude=Math.max(0,tel.altitude);r.position.set(28+a*AstroWS.R,12+altitude,-45);r.rotation.z=-(f.pitch||0);r.visible=altitude<1800;if(f.stage===2){r.userData.ship.position.y=0;r.userData.booster.visible=false;}for(const flame of r.userData.flames)flame.visible=f.active&&f.thrust>0&&(!!flame.userData.upper===(f.stage===2));}
 function hRegion(){const labels=Hplaces.map((v,i)=>'<button class="ws-btn" data-hregion="'+i+'"><strong>'+v.name+'</strong><br><small>'+v.desc+'</small></button>').join('');panelWS('hregion','Mapa regional · Tropicália','<p>Explore pela rodovia a leste do distrito central ou selecione um destino.</p><div style="display:grid;grid-template-columns:repeat(3,1fr);gap:8px;min-height:100px;background:#172a22;padding:12px;border-radius:8px">'+labels+'</div><p>Governo: República de Tropicália · Assembleia do Cruzeiro. Relações internacionais: União dos Países do Meridiano.</p><div class="ws-actions"><button class="ws-btn" id="hCenter">Centro</button><button class="ws-btn" id="hBeach">Marina</button></div>');$('wsPanel').querySelectorAll('[data-hregion]').forEach(b=>b.onclick=()=>hGo(Hplaces[+b.dataset.hregion]));$('hCenter').onclick=()=>goWS('Bolsa');$('hBeach').onclick=()=>goWS('Praia');}
 function hGo(p){closeWS();if(!fpsIniciado&&!iniciarFPS())return;modo='fps';showModeWS();if(!player3D||WS.room||WS.outdoor!=='Cidade')loadScene3D('Cidade');if(HorizonWS.pilot)HorizonWS.pilot=null;if(WS.drive)exitBeastWS();player3D.position.set(p.x,0,p.z);WS.yaw=p.yaw??0;WS.pitch=p.pitch??0;WS.cameraReady=false;sync2DFrom3D();}
-function hMoney(){panelWS('hcurrency','Banco Central de Tropicália','<p>Moeda oficial: <strong>Cedro (C$)</strong> · código CDR. Saldo digital e cédulas são representações da mesma moeda fictícia.</p><div class="ws-grid">'+[5,10,20,50,100,200].map((n,i)=>'<div style="padding:12px;border:1px solid #b6c7b3;border-radius:7px;background:linear-gradient(110deg,#223f4a,#'+['324f43','5b4934','304460','4f3d53','5b6040','354e47'][i]+');color:#fff"><small>REPÚBLICA DE TROPICÁLIA</small><br><b style="font-size:24px">C$ '+n+'</b><br><small>CEDROS · BANCO CENTRAL</small></div>').join('')+'</div><p>Saldo: '+money(balance)+'</p>');}
+function hMoney(){panelWS('hcurrency','Banco Central de Tropicália','<p>Moeda oficial: <strong>Vértis (◈)</strong> · código VTX. Saldo digital e cédulas são representações da mesma moeda fictícia.</p><div class="ws-grid">'+[5,10,20,50,100,200].map((n,i)=>'<div style="padding:12px;border:1px solid #b6c7b3;border-radius:7px;background:linear-gradient(110deg,#223f4a,#'+['324f43','5b4934','304460','4f3d53','5b6040','354e47'][i]+');color:#fff"><small>REPÚBLICA DE TROPICÁLIA</small><br><b style="font-size:24px">◈ '+n+'</b><br><small>VÉRTIS · BANCO CENTRAL · VTX</small></div>').join('')+'</div><p>Saldo: '+money(balance)+'</p>');}
 const hOldCity=buildCityWS;buildCityWS=function(){hOldCity();
  hBox(320,.2,530,0,-.26,15,0x526b3c);hBox(590,.19,530,452,-.16,15,0x526b3c);hRoad(149,0,20,15);hRoad(409,0,520,15);hRoad(480,84,15,190);hRoad(340,51,14,122);hRoad(540,110,15,180);hSign('RODOVIA DO CEDRO — VILA  ›',175,5,12);targetWS('Mapa regional',160,4,hRegion,5);
  const pad=starbaseSpaceWS(fpsScene,SpaceWS.design);pad.scale.setScalar(.55);pad.position.set(340,.15,-125);HorizonWS.pad=pad;for(const [x,z,w,d,h] of [[48,-45,16,16,149],[28,-45,18,18,135],[-80,65,56,48,35],[-15,80,42,45,58],[45,80,47,42,64],[-90,135,55,20,8]])obstacleWS(340+x*.55,-125+z*.55,w*.55,d*.55,0,h*.55);hRoad(270,-75,10,150);hRoad(281,-150,32,10);hSign('AURORA MERIDIAN · CENTRO ESPACIAL',340,-23,16);hBox(2.2,1.2,1.1,290,.6,-143,0x283d49,true);targetWS('Controle de lançamento',292,-150,hLaunchPanel,9);targetWS('Controle de lançamento',340,-120,hLaunchPanel,9);WS.animators.push(hPadTick);
@@ -9997,7 +10019,7 @@ const hOldCity=buildCityWS;buildCityWS=function(){hOldCity();
  for(const [i,name] of ['Gado leiteiro','Gado de corte','Galinha'].entries()){const x=448+i*20,z=145;hBox(16,.07,24,x,.015,z,0x8b8652);for(let j=0;j<4;j++)hAnimal(name,x-5+j*3,z-4+(j%2)*6,j);for(const s of [-1,1]){hBox(.11,.9,24,x+s*8,.45,z,0xa89262);hBox(16,.9,.11,x,.45,z+s*12,0xa89262);}const f={kind:i===0?'Leite':i===1?'Carne':'Ovos',rate:5,price:22};HorizonWS.farms.push(f);targetWS('Recolher '+f.kind,x,z+13,()=>hHarvest(f),4);}
  for(let i=0;i<24;i++){const r=hSeed(i+405),x=675+r()*34-17,z=110+r()*77;hTree(x,z,i);}for(let i=0;i<5;i++)hAnimal(i%3?'Arara':'Onça',657+i*8,135+i*6,i);hSign('RESERVA MATA DO SOL',674,100,10);const wood={kind:'Madeira',rate:5,price:15};HorizonWS.farms.push(wood);targetWS('Recolher madeira de manejo',661,110,()=>hHarvest(wood),4);
  hBox(91,.12,70,340,.03,155,0x6c7663);hRoad(340,155,12,70);hBuilding(309,137,19,7,15,0x778376,'ARCO ATLÂNTICO');hSign('GUARNIÇÃO ARCO ATLÂNTICO',340,119,16);hRoad(343,184,84,12);hVehicle('Blindado leve Arco','light',318,155);hVehicle('Tanque de treinamento','tank',318,170);hVehicle('Gripen NG','jet',346,170,0x8e9a9d);hVehicle('F-35','jet',365,170,0x737d87);targetWS('Arsenal (inventário fictício)',309,147,()=>dialogueWS('Guarnição','Equipamentos simulados: Stinger, Javelin, armamento pesado. Área de treinamento e veículos pilotáveis.'),4);
- targetWS('Banco Central · Cedro',480,12,hMoney,4);
+ targetWS('Banco Central · Vértis',480,12,hMoney,4);
 };
 const hOldBeach=buildBeachWS;buildBeachWS=function(){hOldBeach();hBox(28,.35,30,84,.08,-8,0x8d8170);hBox(25,.35,24,113,.08,-7,0x8d8170);hSign('MARINA ESMERALDA',72,8,9);hVehicle('Jet ski','jetski',66,-15,0x2d81ad);hVehicle('Lancha de passeio','boat',76,-17,0x297a8c);hVehicle('Iate SkyDance','boat',86,-19,0xf0eee2);hVehicle('Navio da Marinha','ship',100,-18,0x75848a);hVehicle('Submarino Arco','sub',119,-18,0x364550);for(const [x,z] of [[-70,-100],[-112,-148]]){hBox(18,.8,16,x,3.5,z,0x817c69);for(const a of [-1,1])for(const b of [-1,1])hBox(1.2,8,1.2,x+a*7,0,z+b*6,0x806e53);hBox(3,14,3,x,10,z,0xb49d74);hBox(10,.6,1.1,x+3,12,z,0xbda16d);hSign('PETRO MERIDIAN',x,z+8,11);}targetWS('Mapa regional',72,8,hRegion,5);};
 const hOldEnter=enterRoomWS;enterRoomWS=function(key){if(key==='Starbase'){hGo(Hplaces[0]);return;}return hOldEnter(key);};
@@ -10005,15 +10027,37 @@ const hOldGo=goWS;goWS=function(key,inside){if(key==='Starbase'){hGo(Hplaces[0])
 const hOldClub=buildClubWS;buildClubWS=function(){hOldClub();for(const n of WS.npcs){if(!n.real)continue;n.group.scale.setScalar(.95+(n.phase%1)*.1);n.model.traverse(o=>{if(o.isMesh&&o.material){o.material.envMapIntensity=.6;if(o.name.startsWith('Skin'))o.material.roughness=.77;}});}pointWS(0xffddba,1.45,0,4.1,-1,22);pointWS(0xcce8ff,.85,0,4.4,8,20);};
 const hOldMini=drawMiniWS;drawMiniWS=function(){if(WS.room||WS.outdoor!=='Cidade'||!player3D||player3D.position.x<150)return hOldMini();const c=$('wsMini'),q=c.getContext('2d');c.width=240;c.height=176;q.fillStyle='#172b21';q.fillRect(0,0,240,176);const px=x=>10+(x-150)/580*220,pz=z=>8+(z+245)/510*160;q.strokeStyle='#83938a';q.lineWidth=5;q.beginPath();q.moveTo(0,pz(0));q.lineTo(240,pz(0));q.moveTo(px(480),pz(0));q.lineTo(px(480),pz(180));q.stroke();for(const v of Hplaces){q.fillStyle='#a9bd9b';q.fillRect(px(v.x)-4,pz(v.z)-4,8,8);q.font='9px sans-serif';q.fillText(v.name.split(' ').slice(-1)[0],px(v.x)-10,pz(v.z)-8);}miniArrowWS(q,px(player3D.position.x),pz(player3D.position.z));};
 const hMenuBtn=document.createElement('button');hMenuBtn.className='ws-btn';hMenuBtn.textContent='Região';hMenuBtn.onclick=hRegion;$('wsToolbar').appendChild(hMenuBtn);
-const hWalletBtn=document.createElement('button');hWalletBtn.className='ws-btn';hWalletBtn.textContent='Cedro C$';hWalletBtn.onclick=hMoney;$('wsToolbar').appendChild(hWalletBtn);
+const hWalletBtn=document.createElement('button');hWalletBtn.className='ws-btn';hWalletBtn.textContent='Vértis ◈';hWalletBtn.onclick=hMoney;$('wsToolbar').appendChild(hWalletBtn);
 /* Integrações regionais adicionais: missão de transporte, carga offshore e mapa. */
 const HQ={cargo:null,offshore:false,lastCoupon:0};
-const hDriveBase=hDrive;hDrive=function(dt){hDriveBase(dt);const v=HorizonWS.pilot;if(!v)return;const p=v.g.position;if(v.type==='truck'){if(!HQ.cargo&&Math.hypot(p.x-507,p.z-146)<12){HQ.cargo='Cooperativa';toastWS('Carga de alimentos recebida. Entregue na Bolsa Horizonte, no centro.');}if(HQ.cargo&&Math.hypot(p.x+48,p.z+16)<18){balance+=650;HQ.cargo=null;saveWS();toastWS('Entrega concluída · C$ 650');}}else if(v.marine&&v.type!=='sub'){if(!HQ.offshore&&[[-70,-100],[-112,-148]].some(([x,z])=>Math.hypot(p.x-x,p.z-z)<14)){HQ.offshore=true;toastWS('Amostra da plataforma recolhida. Entregue na Marina Esmeralda.');}if(HQ.offshore&&Math.hypot(p.x-86,p.z+17)<14){HQ.offshore=false;balance+=350;saveWS();toastWS('Missão Petro Meridian concluída · C$ 350');}}};
+const hDriveBase=hDrive;hDrive=function(dt){hDriveBase(dt);const v=HorizonWS.pilot;if(!v)return;const p=v.g.position;if(v.type==='truck'){if(!HQ.cargo&&Math.hypot(p.x-507,p.z-146)<12){HQ.cargo='Cooperativa';toastWS('Carga de alimentos recebida. Entregue na Bolsa Horizonte, no centro.');}if(HQ.cargo&&Math.hypot(p.x+48,p.z+16)<18){balance+=650;HQ.cargo=null;saveWS();toastWS('Entrega concluída · ◈ 650');}}else if(v.marine&&v.type!=='sub'){if(!HQ.offshore&&[[-70,-100],[-112,-148]].some(([x,z])=>Math.hypot(p.x-x,p.z-z)<14)){HQ.offshore=true;toastWS('Amostra da plataforma recolhida. Entregue na Marina Esmeralda.');}if(HQ.offshore&&Math.hypot(p.x-86,p.z+17)<14){HQ.offshore=false;balance+=350;saveWS();toastWS('Missão Petro Meridian concluída · ◈ 350');}}};
 const hVehBase=hVehicle;hVehicle=function(name,type,x,z,color){const v=hVehBase(name,type,x,z,color);if(type==='truck'){const frame=new THREE.Group();hBox(2.5,2.5,5,0,2,1.2,0xcbd3c6,false,frame);hBox(2.6,2.2,1.7,0,1.65,-2.6,0x4b7688,false,frame);hBox(2.2,.75,.1,0,2.2,-3.48,0x52717d,false,frame);v.g.add(frame);}return v;};
 const hBuildMore=buildCityWS;buildCityWS=function(){hBuildMore();hVehicle('Caminhão Cedro Logística','truck',522,142,0x557373);hSign('CEDRO LOGÍSTICA',530,134,8);targetWS('Contrato de carga',521,136,()=>dialogueWS('Cedro Logística','Pilote o caminhão estacionado. A carga é recolhida próxima à cooperativa. Entregue na entrada da Bolsa Horizonte.'),5);for(let i=0;i<5;i++){const n=npcWS(['Carlos','Lúcia','Helena','Otávio','Joana'][i],433+i*23,15,'casual',0xa3a491,i);const t=targetWS('Conversar com '+n.name,433+i*23,15,()=>dialogueWS(n.name,'A vila tem feiras, indústria, bancos e campo. O centro econômico fica perto da rodovia.'),3);WS.animators.push(time=>{const x=433+i*23+Math.sin(time*.14+i)*6;n.group.position.x=x;n.group.position.z=15;n.group.rotation.y=Math.cos(time*.14+i)>0?Math.PI/2:-Math.PI/2;t.x=x;t.z=15;});}};
 const hOceanMore=buildBeachWS;buildBeachWS=function(){hOceanMore();targetWS('Contrato de abastecimento offshore',84,5,()=>dialogueWS('Petro Meridian','Escolha uma embarcação. Aproxime-se de uma plataforma a oeste para coletar uma amostra e retorne à marina para receber o pagamento.'),5);};
 const hRegionBase=hRegion;hRegion=function(){hRegionBase();const map=document.createElement('canvas');map.width=660;map.height=220;map.style.cssText='width:100%;height:auto;border:1px solid #6b8578;border-radius:10px;margin:8px 0';const body=$('wsPanel'),q=map.getContext('2d');q.fillStyle='#435d40';q.fillRect(0,0,660,220);q.fillStyle='#2b454f';q.fillRect(0,185,660,35);const X=x=>12+(x+150)/870*636,Z=z=>10+(z+245)/505*174;for(let j=0;j<10;j++)for(let i=0;i<30;i++){q.fillStyle=(i+j)%3?'#ffffff08':'#0b1b102a';q.beginPath();for(let k=0;k<6;k++){const a=k*Math.PI/3;q.lineTo(i*23+Math.cos(a)*12+(j%2)*11,j*19+Math.sin(a)*12);}q.closePath();q.fill();}q.strokeStyle='#b6b2a0';q.lineWidth=8;q.beginPath();q.moveTo(X(-140),Z(0));q.lineTo(X(708),Z(0));q.moveTo(X(340),Z(-125));q.lineTo(X(340),Z(185));q.moveTo(X(480),Z(0));q.lineTo(X(480),Z(180));q.stroke();q.font='700 12px system-ui';q.fillStyle='#d7eadf';q.fillText('Distrito central',X(-100),Z(-25));for(const [i,p] of Hplaces.entries()){q.fillStyle='#f1d6a0';q.beginPath();q.arc(X(p.x),Z(p.z),5,0,Math.PI*2);q.fill();q.fillText(['Espaço','Vila','Fazendas','Reserva','Base'][i],X(p.x)+7,Z(p.z)-5);}if(player3D){q.fillStyle='#fff';q.beginPath();q.arc(X(player3D.position.x),Z(player3D.position.z),4,0,Math.PI*2);q.fill();}q.fillStyle='#bbdfea';q.fillText('Costa Esmeralda',20,209);body.insertBefore(map,body.querySelector('.ws-grid')||body.lastElementChild);};hMenuBtn.onclick=hRegion;
 const hEconBase=economyWS;economyWS=function(){hEconBase();if(WS.time-HQ.lastCoupon>=180){HQ.lastCoupon=WS.time;let coupon=0;for(const a of WS.markets.filter(a=>a.symbol==='TROP35'||a.symbol==='AURD30'))coupon+=(portfolio[a.name]?.quantity||0)*(a.symbol==='TROP35'?.4:.6);if(coupon>0){balance+=coupon;saveWS();toastWS('Cupom dos títulos recebido: '+money(coupon));}}};
+
+/* Vale do Cedro: centro urbano e corredor rural contínuos; inspiração autoral Villalobos. */
+const oldValeBuild=buildCityWS;buildCityWS=function(){oldValeBuild();
+ hRoad(516,-28,168,12);hRoad(560,37,12,130);hRoad(526,77,96,10);hRoad(609,78,12,50);hRoad(615,127,128,10);
+ // Calçadas, faixas e iluminação da avenida. Mantém a estrada existente e pontos de interação.
+ for(const z of [-9,9])hBox(210,.11,2,505,.065,z,surfaceWS('concrete',0xb0b6ba,.86));
+ for(let x=413;x<=609;x+=28){for(const z of [-12,12]){hBox(.16,4.7,.16,x,2.35,z,0x464e53);hBox(.75,.13,.42,x,4.73,z,0x565f64);hBox(.54,.07,.3,x,4.64,z,0xc9d9c9);}}
+ const north=[['Residencial Mirante',430,26,0xc3b3a2],['Torre dos Cedros',459,35,0xaeb9bb],['Galeria Villalobos',501,19,0xa6745d],['Centro de Convenções',530,24,0xb8b2a3],['Hotel Estrela do Vale',585,28,0x98a7ab]];
+ for(const [name,x,h,col] of north)hBuilding(x,-48,18,h,18,col,name);
+ // Praça cívica inspirada nos prédios e nas ruas da vila do proprietário.
+ hBox(37,.11,28,486,.08,-32,surfaceWS('concrete',0xd3c5b2));hBox(26,.07,10,486,.15,-32,surfaceWS('tile',0xb5b5a2));for(const [x,z] of [[469,-41],[503,-41],[469,-23],[503,-23]])hTree(x,z,3);hBox(.75,5.4,.75,486,2.7,-32,0x9a7260);hBox(2.8,.3,2.8,486,.22,-32,0xd4c9b6);hSign('PRAÇA VILLALOBOS',486,-17,9);targetWS('Praça Villalobos',486,-17,()=>dialogueWS('Praça Villalobos','Marco cívico e centro comercial do Vale do Cedro.'),4);
+ for(let i=0;i<6;i++){const x=584+(i%3)*22,z=-60-Math.floor(i/3)*21;hBox(12,5,11,x,2.5,z,surfaceWS('stucco',[0xdec7aa,0xc1d1c9,0xc8b6a6][i%3]),true);let roof=new THREE.Mesh(new THREE.CylinderGeometry(.01,9,2.7,4),surfaceWS('brick',0x774e47));roof.rotation.y=Math.PI/4;roof.position.set(x,6.3,z);fpsScene.add(roof);hBox(2.4,2.6,.14,x,1.3,z+5.56,0x624b39);for(const sx of [-4,4])hBox(1.9,1.6,.15,x+sx,3.2,z+5.57,glassReal());hTree(x+7,z+5,i);}
+ hSign('BAIRRO MIRANTE',620,-42,8);hRoad(608,-60,10,60);targetWS('Bairro Mirante',609,-42,()=>dialogueWS('Bairro Mirante','Bairro residencial de casas e jardins.'),4);
+ // Rural: galpões e silos ao lado das áreas já cultiváveis.
+ hBuilding(462,188,13,5,11,0x946c51,'FAZENDA SANTA BRISA');hBuilding(487,207,14,6,12,0x9b8875,'LATICÍNIO DO VALE');for(let i=0;i<3;i++){cylWS(fpsScene,2.5,10,523+i*7,5,209,surfaceWS('concrete',0xb9bfc0,.75));const roof=new THREE.Mesh(new THREE.ConeGeometry(2.58,2.3,24),materialWS(0x859097,.53,.41));roof.position.set(523+i*7,11.1,209);fpsScene.add(roof);}hRoad(490,201,96,8);hSign('ESTÂNCIA SANTA BRISA',539,131,10);targetWS('Laticínio e cooperativa',488,199,hCoop,4);
+ for(let i=0;i<32;i++){const r=hSeed(i+1080);hTree(659+r()*45,185+r()*60,i);}
+};
+// Interatividade do mapa regional: selecionar qualquer ponto abre o 3D no local.
+const oldMapRegionWS=hRegion;hRegion=function(){oldMapRegionWS();const panel=$('wsPanel'),map=panel.querySelector('canvas');if(!map)return;const q=map.getContext('2d'),X=x=>12+(x+150)/870*636,Z=z=>10+(z+245)/505*174;
+ q.fillStyle='#b4c6c1';q.fillRect(X(425),Z(-60),X(625)-X(425),Z(65)-Z(-60));q.fillStyle='#536c46';q.fillRect(X(435),Z(93),X(635)-X(435),Z(219)-Z(93));q.fillStyle='#31573b';q.fillRect(X(650),Z(100),X(708)-X(650),Z(245)-Z(100));q.strokeStyle='#dbd1b0';q.lineWidth=4;for(const [x,z,a,b] of [[425,-28,605,-28],[480,-30,480,220],[540,0,540,220],[440,78,625,78],[510,127,710,127]]){q.beginPath();q.moveTo(X(x),Z(z));q.lineTo(X(a),Z(b));q.stroke();}q.font='bold 12px system-ui';q.fillStyle='#102a30';q.fillText('VALE DO CEDRO',X(427),Z(-45));q.fillStyle='#f5edc8';q.fillText('SOJA · CANA · GADO',X(445),Z(188));q.fillText('MATA DO SOL',X(635),Z(239));for(const p of Hplaces){q.fillStyle='#f5d492';q.beginPath();q.arc(X(p.x),Z(p.z),5,0,Math.PI*2);q.fill();}map.setAttribute('aria-label','Mapa regional: cidade, Vale do Cedro, fazendas, reserva e cosmódromo');map.style.cursor='pointer';map.onclick=e=>{const r=map.getBoundingClientRect(),px=(e.clientX-r.left)/r.width*map.width,pz=(e.clientY-r.top)/r.height*map.height;let best=null,dist=30;for(const place of Hplaces){const delta=Math.hypot(px-X(place.x),pz-Z(place.z));if(delta<dist){dist=delta;best=place;}}if(best)hGo(best);};
+ const row=document.createElement('button');row.className='ws-btn';row.textContent='Mapa estratégico original';row.onclick=()=>{closeWS();toggleModeWS();};panel.appendChild(row);
+};hMenuBtn.onclick=hRegion;const oldMapClick=$('wsMapButton').onclick;$('wsMapButton').onclick=()=>{if(modo==='fps'&&!WS.room&&WS.outdoor==='Cidade')hRegion();else oldMapClick();};
 
 /* WorldStreet — rotinas locais de NPCs: intenção, deslocamento, descanso e interação. */
 function npcLifeWS(dt){
